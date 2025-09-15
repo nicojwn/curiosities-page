@@ -1,0 +1,39 @@
+[project]
+name = "curiosities-page"
+version = "0.1.0"
+description = ""
+authors = [{ name="Nicolas Nemec", email="<nicojwn@t-online.de>" } ]
+license = "license=MIT"
+readme = "README.md"
+
+[tool.poetry]
+package-mode = false
+
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+exclude = [
+    "./migrations",
+    "./.venv",
+    "function_flow_analyzer.py",
+    "**/__pycache__",
+    "./.pytest_cache",
+    "./.vscode",
+]
+
+[tool.pyright.typeEvaluation]
+deprecateTypingAliases = true
+
+[tool.pyright.diagnosticSeverityOverrides]
+reportUndefinedVariable = "error"
+reportUnboundVariable = "warning"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.116.1"
+poetry-core = "^2.2.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
